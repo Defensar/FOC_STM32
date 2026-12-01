@@ -124,3 +124,40 @@ void Speed_PID_RUN(Pid_Parameter_Typedef *Pid_Para,Encoder_Typedef *Encoder_Cont
 
 
 }
+//Iq_Max和Speed_Max放到外面
+void Position_PID_RUN(Pid_Parameter_Typedef *Pid_Para,Encoder_Typedef *Encoder_Control)
+{
+    /* 将目标角度归一化到 [0, 2π)，单位为 rad。 */
+    float target = Pid_Para->Position_Target;
+    if (target < 0.0f || target >= _2PI)
+    {
+        target = fmodf(target, _2PI);
+        if (target < 0.0f)
+        {
+            target += _2PI;
+        }
+    }
+
+    /* 误差沿最短路径计算。 */
+    Pid_Para->Position_Error = target - Encoder_Control->Theta;
+    if (Pid_Para->Position_Error > 0.5f * _2PI)
+    {
+        Pid_Para->Position_Error -= _2PI;
+    }
+    else if (Pid_Para->Position_Error < -0.5f * _2PI)
+    {
+        Pid_Para->Position_Error += _2PI;
+    }
+    Pid_Para->Speed_Target = Pid_Para->Position_Error * Pid_Para->Position_Kp;
+
+    const float Speed_Max = 1.5f;
+    if(Pid_Para->Speed_Target > Speed_Max)
+    {
+        Pid_Para->Speed_Target = Speed_Max;
+    }
+    else if(Pid_Para->Speed_Target < -Speed_Max)
+    {
+        Pid_Para->Speed_Target = -Speed_Max;
+    }
+
+}

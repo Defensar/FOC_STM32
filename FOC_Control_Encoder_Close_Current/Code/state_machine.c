@@ -66,6 +66,7 @@ void Motor_StateMachine_Run(Motor_Typedef *MotorState)
     if(MotorState->Pid_control.Speed_Div_Count >= 20)
     {
       MotorState->Pid_control.Speed_Div_Count = 0;
+      Position_PID_RUN(&MotorState->Pid_control,&MotorState->Encoder_Control);
       Speed_PID_RUN(&MotorState->Pid_control,&MotorState->Encoder_Control);
     }
     break;

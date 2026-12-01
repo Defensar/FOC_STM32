@@ -28,8 +28,15 @@ typedef struct
     float Speed_Integral;
     float Speed_Prev_Theta;
     float Speed_Error;
-    uint8_t Theta_Change_Flag;
+    uint8_t Theta_Change_Flag;//记录之前的角度
     uint8_t Speed_Div_Count;
+
+
+    float Position_Target;
+    float Position_Actual;
+    float Position_Error;
+    float Position_Kp;
+    float Position_Kd;
 
     
 }Pid_Parameter_Typedef;
@@ -38,5 +45,6 @@ void Current_PID_Init(Pid_Parameter_Typedef *Pid_Para);
 void Current_PI_Update(Pid_Parameter_Typedef *Pid_Para,FOC_Parameter_TypeDef *FOC);
 void Current_PID_RUN(Pid_Parameter_Typedef *Pid_Para,FOC_Parameter_TypeDef *FOC);
 void Speed_PID_RUN(Pid_Parameter_Typedef *Pid_Para,Encoder_Typedef *Encoder_Control);
+void Position_PID_RUN(Pid_Parameter_Typedef *Pid_Para,Encoder_Typedef *Encoder_Control);
 
 #endif

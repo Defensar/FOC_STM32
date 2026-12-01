@@ -16,5 +16,5 @@
 #define Motor_pn 10 //电机极对数
 
 #define Current_Pid_dt 0.00005f
-#define Speed_Pid_dt 0.001f
+#define Speed_Pid_dt 0.001f//速度环和位置环运行时间
 #endif
