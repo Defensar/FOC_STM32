@@ -14,4 +14,7 @@
 #define Encoder_Line 16384
 
 #define Motor_pn 10 //电机极对数
+
+#define Current_Pid_dt 0.00005f
+#define Speed_Pid_dt 0.001f
 #endif
