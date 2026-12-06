@@ -4,7 +4,7 @@
 #include "math.h"
 #include "Encoder.h"
 
-void Current_PID_Init(Pid_Parameter_Typedef *Pid_Para)
+void PID_Init(Pid_Parameter_Typedef *Pid_Para)
 {
     Pid_Para->Current_Kp_Id = 0;
     Pid_Para->Current_Ki_Id = 0;
@@ -14,6 +14,23 @@ void Current_PID_Init(Pid_Parameter_Typedef *Pid_Para)
     Pid_Para->Theta_Change_Flag = 0;
     Pid_Para->Speed_Ki = 0;
     Pid_Para->Speed_Kp = 0;
+    Pid_Para->Position_Kd = 0;
+
+
+}
+
+void PID_Set_Para(Pid_Parameter_Typedef *Pid_Para)
+{
+    Pid_Para->Current_Kp_Id = 0.046f;
+    Pid_Para->Current_Ki_Id = 109.0f;
+    Pid_Para->Current_Kp_Iq = 0.046f;
+    Pid_Para->Current_Ki_Iq = 109.0f;
+    //0.62 1
+    Pid_Para->Speed_Div_Count = 0;
+    Pid_Para->Theta_Change_Flag = 0;
+    Pid_Para->Speed_Ki = 0;
+    Pid_Para->Speed_Kp = 0;
+    Pid_Para->Position_Kd = 0;
 
 
 }

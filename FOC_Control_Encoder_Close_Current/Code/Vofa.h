@@ -6,7 +6,7 @@
 #include "string.h"
 #include "usbd_cdc_if.h"
 /*================== 宏定义 ==================*/
-#define data_num  10                      /* 定义发送数量 */
+#define data_num  11                      /* 定义发送数量 */
 #define data_len  (data_num * 4 + 4)     /* 定义发送长度 */
 
 

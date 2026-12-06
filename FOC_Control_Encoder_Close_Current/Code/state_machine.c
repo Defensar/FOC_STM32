@@ -13,7 +13,7 @@ void Motor_StateMachine_Init(Motor_Typedef *MotorState)
   SpeedControl_Param_Init(&MotorState->Vf_Speed_Control,50,0,0.001f,Timer_Ts);
   Encoder_Para_Init(&MotorState->Encoder_Control,Encoder_Line,0,Motor_pn,3263);
   TdTracker_Init(&MotorState->TdTracker_Uq,0,10,Timer_Ts);
-  Current_PID_Init(&MotorState->Pid_control);
+  PID_Init(&MotorState->Pid_control);
   MotorState->Speed_Loop_Active = 0;
   Motor_HardWare_Init();
   //Motor_Udc_TPWM(MotorState->FOC);
@@ -40,6 +40,10 @@ void Motor_StateMachine_Run(Motor_Typedef *MotorState)
   if (speed_loop_active != MotorState->Speed_Loop_Active)
   {
     Pid_Parameter_Typedef *pid = &MotorState->Pid_control;
+    pid->Current_Kp_Id = 0.046f;
+    pid->Current_Ki_Id = 109.0f;
+    pid->Current_Kp_Iq = 0.046f;
+    pid->Current_Ki_Iq = 109.0f;
     pid->Current_Target_Iq = 0.0f;
     pid->Current_Integral_Id = 0.0f;
     pid->Current_Integral_Iq = 0.0f;
@@ -66,8 +70,8 @@ void Motor_StateMachine_Run(Motor_Typedef *MotorState)
     if(MotorState->Pid_control.Speed_Div_Count >= 20)
     {
       MotorState->Pid_control.Speed_Div_Count = 0;
-      Position_PID_RUN(&MotorState->Pid_control,&MotorState->Encoder_Control);
-      Speed_PID_RUN(&MotorState->Pid_control,&MotorState->Encoder_Control);
+      //Position_PID_RUN(&MotorState->Pid_control,&MotorState->Encoder_Control);
+      //Speed_PID_RUN(&MotorState->Pid_control,&MotorState->Encoder_Control);
     }
     break;
   default:

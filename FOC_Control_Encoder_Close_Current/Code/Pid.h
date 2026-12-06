@@ -41,7 +41,7 @@ typedef struct
     
 }Pid_Parameter_Typedef;
 
-void Current_PID_Init(Pid_Parameter_Typedef *Pid_Para);
+void PID_Init(Pid_Parameter_Typedef *Pid_Para);
 void Current_PI_Update(Pid_Parameter_Typedef *Pid_Para,FOC_Parameter_TypeDef *FOC);
 void Current_PID_RUN(Pid_Parameter_Typedef *Pid_Para,FOC_Parameter_TypeDef *FOC);
 void Speed_PID_RUN(Pid_Parameter_Typedef *Pid_Para,Encoder_Typedef *Encoder_Control);
