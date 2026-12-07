@@ -84,6 +84,8 @@ void Speed_PID_RUN(Pid_Parameter_Typedef *Pid_Para,Encoder_Typedef *Encoder_Cont
     if(Pid_Para->Theta_Change_Flag == 0)
     {
         Pid_Para->Speed_Prev_Theta = Encoder_Control->Theta;
+        Pid_Para->Speed_Delta_Index = 0;
+        Pid_Para->Speed_Delta_Count = 0;
         Pid_Para->Theta_Change_Flag = 1;
         return;
     }
@@ -97,7 +99,20 @@ void Speed_PID_RUN(Pid_Parameter_Typedef *Pid_Para,Encoder_Typedef *Encoder_Cont
     {
         Theta_Change += _2PI;
     }
-    Pid_Para->Speed_Actual = Theta_Change / Speed_Pid_dt;
+    /* 用最近 4 拍的角度增量估算速度，启动时按有效样本数计算。 */
+    Pid_Para->Speed_Delta_History[Pid_Para->Speed_Delta_Index] = Theta_Change;
+    Pid_Para->Speed_Delta_Index = (Pid_Para->Speed_Delta_Index + 1) % SPEED_FILTER_SAMPLE_COUNT;
+    if (Pid_Para->Speed_Delta_Count < SPEED_FILTER_SAMPLE_COUNT)
+    {
+        Pid_Para->Speed_Delta_Count++;
+    }
+
+    float theta_sum = 0.0f;
+    for (uint8_t i = 0; i < Pid_Para->Speed_Delta_Count; i++)
+    {
+        theta_sum += Pid_Para->Speed_Delta_History[i];
+    }
+    Pid_Para->Speed_Actual = theta_sum / (Pid_Para->Speed_Delta_Count * Speed_Pid_dt);
 
     /*PI控制*/
     Pid_Para->Speed_Error = Pid_Para->Speed_Target - Pid_Para->Speed_Actual;

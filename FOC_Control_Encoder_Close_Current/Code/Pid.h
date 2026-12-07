@@ -4,6 +4,9 @@
 #include "FOC_Algorithm.h"
 #include "Encoder.h"
 #include "stdint.h"
+
+#define SPEED_FILTER_SAMPLE_COUNT 4
+
 typedef struct 
 {
     float Current_Kp_Id;
@@ -30,6 +33,9 @@ typedef struct
     float Speed_Error;
     uint8_t Theta_Change_Flag;//记录之前的角度
     uint8_t Speed_Div_Count;
+    float Speed_Delta_History[SPEED_FILTER_SAMPLE_COUNT];
+    uint8_t Speed_Delta_Index;
+    uint8_t Speed_Delta_Count;
 
 
     float Position_Target;

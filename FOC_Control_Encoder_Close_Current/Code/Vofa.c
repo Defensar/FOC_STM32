@@ -19,9 +19,11 @@ void Vofa_Send_Task(void)
 //	  VofaSend.Send_Data_Array[1] = MotorSystem.Encoder_Control.Theta;
 	   VofaSend.Send_Data_Array[0] = MotorSystem.Pid_control.Current_Target_Iq;
 	  VofaSend.Send_Data_Array[1] = MotorSystem.Pid_control.Current_Actual_Iq;
+      VofaSend.Send_Data_Array[2] = MotorSystem.Pid_control.Current_Actual_Iq - MotorSystem.Pid_control.Current_Target_Iq;
 		VofaSend.Send_Data_Array[3] = MotorSystem.Pid_control.Current_Actual_Id;
 		VofaSend.Send_Data_Array[4] = MotorSystem.Pid_control.Current_Target_Id;
 	  VofaSend.Send_Data_Array[5] = MotorSystem.FOC.Vq;
+    VofaSend.Send_Data_Array[6] = MotorSystem.myadc_control.VBUS;
     //VofaSend.Send_Data_Array[1] = MotorSystem.Encoder_Control.Pulse_Data;
 //	  VofaSend.Send_Data_Array[0] = MotorSystem.FOC.Vq;
 //    VofaSend.Send_Data_Array[1] = MotorSystem.TdTracker_Uq.Input;
@@ -55,7 +57,7 @@ void Vofa_Send_Task(void)
 //    VofaSend.Send_Data_Array[9] = MotorSystem.Pid_control.Position_Error;
     VofaSend.Send_Data_Array[10] = MotorSystem.Encoder_Control.Pulse_Data;
 
-    //VofaSend.Send_Data_Array[9] = MotorSystem.myadc_control.Ia + MotorSystem.myadc_control.Ib + MotorSystem.myadc_control.Ic;
+    VofaSend.Send_Data_Array[11] = MotorSystem.myadc_control.Ia + MotorSystem.myadc_control.Ib + MotorSystem.myadc_control.Ic;
 		
 
 
