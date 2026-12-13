@@ -15,22 +15,85 @@ void Motor_StateMachine_Init(Motor_Typedef *MotorState)
   TdTracker_Init(&MotorState->TdTracker_Uq,0,10,Timer_Ts);
   PID_Init(&MotorState->Pid_control);
   MotorState->Speed_Loop_Active = 0;
+  VBUS_Init(&MotorState->VBUS_Control);
   Motor_HardWare_Init();
   //Motor_Udc_TPWM(MotorState->FOC);
 }
 
-void Motor_StateMachine_Run(Motor_Typedef *MotorState)
+/* 由 ADC 注入序列完成中断调用。保护只看实测 VBUS，原有 FOC.Udc 保持 24 V。 */
+static uint8_t Bus_AllowControl(Motor_Typedef *MotorState)
 {
-  uint32_t Pulse_Data;
-  if (!MotorState->myadc_control.OffsetReady)
+  const float BUS_Now = MotorState->myadc_control.VBUS;
+  Pid_Parameter_Typedef *pid = &MotorState->Pid_control;
+
+  /*如果运行过程中超过或低于母线电压阈值，暂停PWM输出*/
+  if (MotorState->VBUS_Control.BusState == VBUS_RUNNING)
+  {
+    if (BUS_Now > VBUS_UV_TRIP_V && BUS_Now < VBUS_OV_TRIP_V) return 1;
+    Motor_Disable_PWM();
+  }
+
+  /* 等待、校准和故障时均丢弃提前写入的给定，禁止 PI 在无母线时累积。 */
+  pid->Current_Target_Id = pid->Current_Target_Iq = 0.0f;
+  pid->Current_Integral_Id = pid->Current_Integral_Iq = 0.0f;
+  pid->Current_Error_Id = pid->Current_Error_Iq = 0.0f;
+  MotorState->Vf_Speed_Control.Target_Speed = 0.0f;
+  MotorState->FOC.Vd = MotorState->FOC.Vq = 0.0f;
+
+  /* 故障保持到 MCU 复位，母线回到正常范围也不会自动重启。 */
+  if (MotorState->VBUS_Control.BusState == VBUS_UNDERVOLTAGE ||
+      MotorState->VBUS_Control.BusState == VBUS_OVERVOLTAGE ||
+      MotorState->VBUS_Control.BusState == VBUS_INVALID) return 0;
+
+  if (!(BUS_Now >= 0.0f)) /* 母线电压不满足大于0 */
+  {
+    MotorState->VBUS_Control.BusState = VBUS_INVALID;
+  }
+  else if (BUS_Now >= VBUS_OV_TRIP_V)
+  {
+    MotorState->VBUS_Control.BusState = VBUS_OVERVOLTAGE;
+  }
+  else if (MotorState->VBUS_Control.BusState == VBUS_WAIT)
+  {
+    /* 允许电源从 0 V 建立，启动窗口比运行范围窄。 */
+    if (BUS_Now < VBUS_START_MIN_V || BUS_Now > VBUS_START_MAX_V)
+    {
+      MotorState->VBUS_Control.BusStableTicks = 0;
+    }
+    else if (++MotorState->VBUS_Control.BusStableTicks >= VBUS_STABLE_TICKS)
+    {
+      MotorState->VBUS_Control.BusState = VBUS_CALIBRATING;
+    }
+    return 0;
+  }
+  else if (BUS_Now <= VBUS_UV_TRIP_V)
+  {
+    MotorState->VBUS_Control.BusState = VBUS_UNDERVOLTAGE;
+  }
+  else if (MotorState->VBUS_Control.BusState == VBUS_CALIBRATING)
   {
     ADC_CalibrateOffset(&MotorState->myadc_control);
     if (MotorState->myadc_control.OffsetReady)
     {
       Motor_Enable_PWM();
+      MotorState->VBUS_Control.BusState = VBUS_RUNNING;
     }
-    return;
+    return 0;
   }
+  else
+  {
+    Motor_Disable_PWM();
+    MotorState->VBUS_Control.BusState = VBUS_INVALID;
+  }
+
+  MotorState->VBUS_Control.BusTripVoltage = BUS_Now;
+  return 0;
+}
+
+void Motor_StateMachine_Run(Motor_Typedef *MotorState)
+{
+  uint32_t Pulse_Data;
+  if (!Bus_AllowControl(MotorState)) return;
   Pulse_Data = MT6701_ReadData();
 	Encoder_Para_Run(&MotorState->Encoder_Control,Pulse_Data);
   const Encoder_Mode_Typedef encoder_mode = MotorState->Encoder_Mode;
@@ -40,10 +103,10 @@ void Motor_StateMachine_Run(Motor_Typedef *MotorState)
   if (speed_loop_active != MotorState->Speed_Loop_Active)
   {
     Pid_Parameter_Typedef *pid = &MotorState->Pid_control;
-    pid->Current_Kp_Id = 0.046f;
-    pid->Current_Ki_Id = 109.0f;
-    pid->Current_Kp_Iq = 0.046f;
-    pid->Current_Ki_Iq = 109.0f;
+    pid->Current_Kp_Id = 0.079f;
+    pid->Current_Ki_Id = 188.0f;
+    pid->Current_Kp_Iq = 0.079f;
+    pid->Current_Ki_Iq = 188.0f;
     pid->Current_Target_Iq = 0.0f;
     pid->Current_Integral_Id = 0.0f;
     pid->Current_Integral_Iq = 0.0f;

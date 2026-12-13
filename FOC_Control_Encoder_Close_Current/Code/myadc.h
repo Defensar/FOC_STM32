@@ -29,11 +29,28 @@ typedef struct
     uint8_t OffsetReady;
 }myadc_Typedef;
 
+typedef enum
+{
+  VBUS_WAIT = 0,
+  VBUS_CALIBRATING,
+  VBUS_RUNNING,
+  VBUS_UNDERVOLTAGE,
+  VBUS_OVERVOLTAGE,
+  VBUS_INVALID
+}VBUS_State;
 
+typedef struct 
+{
+	VBUS_State BusState;
+  uint32_t BusStableTicks;
+  float BusTripVoltage;  /* 首次故障时的母线电压 */
+}VBUS_Parameter_Typedef;
 
 void ADC_Init(myadc_Typedef *adc);
 void ADC_CalibrateOffset(myadc_Typedef *adc);
 void ADC_RUN(myadc_Typedef *myadc_getvalue);
 void ADC_Transform_Value(myadc_Typedef *myadc_getvalue,FOC_Parameter_TypeDef *FOC);
 
+
+void VBUS_Init(VBUS_Parameter_Typedef *VBUS_Para);
 #endif

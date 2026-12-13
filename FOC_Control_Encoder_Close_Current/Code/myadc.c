@@ -76,3 +76,10 @@ void ADC_Transform_Value(myadc_Typedef *myadc_getvalue,FOC_Parameter_TypeDef *FO
     FOC->Iv = myadc_getvalue->Ib;
     FOC->Iw = myadc_getvalue->Ic;
 }
+
+void VBUS_Init(VBUS_Parameter_Typedef *VBUS_Para)
+{
+    VBUS_Para->BusState = VBUS_WAIT;
+    VBUS_Para->BusStableTicks = 0;
+    VBUS_Para->BusTripVoltage = 0.0f;
+}

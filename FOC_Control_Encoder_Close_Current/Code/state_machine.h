@@ -9,6 +9,7 @@
 #include "Pid.h"
 
 
+
 typedef struct 
 {
   Encoder_Mode_Typedef Encoder_Mode;
@@ -19,6 +20,7 @@ typedef struct
   myadc_Typedef myadc_control;
   Pid_Parameter_Typedef Pid_control;
   uint8_t Speed_Loop_Active;
+  VBUS_Parameter_Typedef VBUS_Control;
 }Motor_Typedef;
 
 void Motor_StateMachine_Init(Motor_Typedef *MotorState);

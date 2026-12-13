@@ -25,6 +25,9 @@ void Motor_Enable_PWM(void)
 
 void Motor_Disable_PWM(void)
 {
+  /* 同一次写入关闭三相及互补输出，保留 CC4 触发 ADC。随后同步 HAL 通道状态。 */
+  CLEAR_BIT(htim1.Instance->CCER, TIM_CCER_CC1E | TIM_CCER_CC1NE |
+            TIM_CCER_CC2E | TIM_CCER_CC2NE | TIM_CCER_CC3E | TIM_CCER_CC3NE);
   HAL_TIM_PWM_Stop(&htim1,TIM_CHANNEL_1);
   HAL_TIM_PWM_Stop(&htim1,TIM_CHANNEL_2);
   HAL_TIM_PWM_Stop(&htim1,TIM_CHANNEL_3);
