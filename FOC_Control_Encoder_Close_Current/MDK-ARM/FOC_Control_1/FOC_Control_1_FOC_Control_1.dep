@@ -52,20 +52,20 @@ I (D:\Keil5\ARM\ARMCC\include\string.h)(0x5E8E3CC2)
 I (../Core/Inc/gpio.h)(0x6AF7FF24)
 I (../Code/headfile.h)(0x6AFDA2FE)
 I (D:\Keil5\ARM\ARMCC\include\math.h)(0x5E8E3CC2)
-I (../Code/Vofa.h)(0x6B1671F1)
+I (../Code/Vofa.h)(0x6B2003B6)
 I (../USB_Device/App/usbd_cdc_if.h)(0x6AF800C9)
 I (../Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Inc/usbd_cdc.h)(0x6AED4179)
 I (../Middlewares/ST/STM32_USB_Device_Library/Core/Inc/usbd_ioreq.h)(0x6AED4179)
 I (../Middlewares/ST/STM32_USB_Device_Library/Core/Inc/usbd_core.h)(0x6AED4179)
 I (../Middlewares/ST/STM32_USB_Device_Library/Core/Inc/usbd_ctlreq.h)(0x6AED4179)
-I (../Code/FOC_Algorithm.h)(0x6B05A304)
-I (../Code/HardWare_Driver.h)(0x6B1929D2)
-I (../Code/Motor_Configuration.h)(0x6B1EA67C)
-I (../Code/Encoder.h)(0x6AFEC145)
-I (../Code/state_machine.h)(0x6B1EA580)
-I (../Code/TdTracker.h)(0x6AFF0DFE)
-I (../Code/myadc.h)(0x6B1EA580)
+I (../Code/FOC_Algorithm.h)(0x6B2003B6)
+I (../Code/HardWare_Driver.h)(0x6B1EAECD)
 I (../Code/Pid.h)(0x6B1E52C4)
+I (../Code/Encoder.h)(0x6AFEC145)
+I (../Code/Motor_Configuration.h)(0x6B1EA67C)
+I (../Code/state_machine.h)(0x6B1FB2AC)
+I (../Code/TdTracker.h)(0x6AFF0DFE)
+I (../Code/myadc.h)(0x6B1FB2AC)
 F (../Core/Src/gpio.c)(0x6B0542F2)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O3 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include -I ../Code -I ../USB_Device/App -I ../USB_Device/Target -I ../Middlewares/ST/STM32_USB_Device_Library/Core/Inc -I ../Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Inc-I.\RTE\_FOC_Control_1-ID:\Keil5\ARM\PACK\ARM\CMSIS\6.1.0\CMSIS\Core\Include-ID:\Keil5\ARM\PACK\Keil\STM32G4xx_DFP\1.6.0\Drivers\CMSIS\Device\ST\STM32G4xx\Include-D__UVISION_VERSION="540" -DSTM32G431xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32G431xx-o foc_control_1\gpio.o --omf_browse foc_control_1\gpio.crf --depend foc_control_1\gpio.d)
 I (../Core/Inc/gpio.h)(0x6AF7FF24)
 I (../Core/Inc/main.h)(0x6AF7FF25)
@@ -226,7 +226,7 @@ I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_spi.h)(0x6AED4199)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_spi_ex.h)(0x6AED4199)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_tim.h)(0x6AED4199)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_tim_ex.h)(0x6AED4199)
-F (../Core/Src/stm32g4xx_it.c)(0x6B06F1FD)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O3 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include -I ../Code -I ../USB_Device/App -I ../USB_Device/Target -I ../Middlewares/ST/STM32_USB_Device_Library/Core/Inc -I ../Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Inc-I.\RTE\_FOC_Control_1-ID:\Keil5\ARM\PACK\ARM\CMSIS\6.1.0\CMSIS\Core\Include-ID:\Keil5\ARM\PACK\Keil\STM32G4xx_DFP\1.6.0\Drivers\CMSIS\Device\ST\STM32G4xx\Include-D__UVISION_VERSION="540" -DSTM32G431xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32G431xx-o foc_control_1\stm32g4xx_it.o --omf_browse foc_control_1\stm32g4xx_it.crf --depend foc_control_1\stm32g4xx_it.d)
+F (../Core/Src/stm32g4xx_it.c)(0x6B2003B6)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O3 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include -I ../Code -I ../USB_Device/App -I ../USB_Device/Target -I ../Middlewares/ST/STM32_USB_Device_Library/Core/Inc -I ../Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Inc-I.\RTE\_FOC_Control_1-ID:\Keil5\ARM\PACK\ARM\CMSIS\6.1.0\CMSIS\Core\Include-ID:\Keil5\ARM\PACK\Keil\STM32G4xx_DFP\1.6.0\Drivers\CMSIS\Device\ST\STM32G4xx\Include-D__UVISION_VERSION="540" -DSTM32G431xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32G431xx-o foc_control_1\stm32g4xx_it.o --omf_browse foc_control_1\stm32g4xx_it.crf --depend foc_control_1\stm32g4xx_it.d)
 I (../Core/Inc/main.h)(0x6AF7FF25)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h)(0x6AED4199)
 I (../Core/Inc/stm32g4xx_hal_conf.h)(0x6AFFFFB4)
@@ -266,12 +266,23 @@ I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_spi_ex.h)(0x6AED4199)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_tim.h)(0x6AED4199)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_tim_ex.h)(0x6AED4199)
 I (../Core/Inc/stm32g4xx_it.h)(0x6B02B088)
-I (../Code/state_machine.h)(0x6B1EA580)
-I (../Code/Foc_Algorithm.h)(0x6B05A304)
+I (../Code/state_machine.h)(0x6B1FB2AC)
+I (../Code/Foc_Algorithm.h)(0x6B2003B6)
 I (../Code/Encoder.h)(0x6AFEC145)
 I (../Code/TdTracker.h)(0x6AFF0DFE)
-I (../Code/myadc.h)(0x6B1EA580)
+I (../Code/myadc.h)(0x6B1FB2AC)
 I (../Code/Pid.h)(0x6B1E52C4)
+I (../Code/Vofa.h)(0x6B2003B6)
+I (D:\Keil5\ARM\ARMCC\include\string.h)(0x5E8E3CC2)
+I (../USB_Device/App/usbd_cdc_if.h)(0x6AF800C9)
+I (../Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Inc/usbd_cdc.h)(0x6AED4179)
+I (../Middlewares/ST/STM32_USB_Device_Library/Core/Inc/usbd_ioreq.h)(0x6AED4179)
+I (../Middlewares/ST/STM32_USB_Device_Library/Core/Inc/usbd_def.h)(0x6AED4179)
+I (../USB_Device/Target/usbd_conf.h)(0x6AF800C9)
+I (D:\Keil5\ARM\ARMCC\include\stdio.h)(0x5E8E3CC2)
+I (D:\Keil5\ARM\ARMCC\include\stdlib.h)(0x5E8E3CC2)
+I (../Middlewares/ST/STM32_USB_Device_Library/Core/Inc/usbd_core.h)(0x6AED4179)
+I (../Middlewares/ST/STM32_USB_Device_Library/Core/Inc/usbd_ctlreq.h)(0x6AED4179)
 F (../Core/Src/stm32g4xx_hal_msp.c)(0x6AF7FF25)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O3 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include -I ../Code -I ../USB_Device/App -I ../USB_Device/Target -I ../Middlewares/ST/STM32_USB_Device_Library/Core/Inc -I ../Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Inc-I.\RTE\_FOC_Control_1-ID:\Keil5\ARM\PACK\ARM\CMSIS\6.1.0\CMSIS\Core\Include-ID:\Keil5\ARM\PACK\Keil\STM32G4xx_DFP\1.6.0\Drivers\CMSIS\Device\ST\STM32G4xx\Include-D__UVISION_VERSION="540" -DSTM32G431xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32G431xx-o foc_control_1\stm32g4xx_hal_msp.o --omf_browse foc_control_1\stm32g4xx_hal_msp.crf --depend foc_control_1\stm32g4xx_hal_msp.d)
 I (../Core/Inc/main.h)(0x6AF7FF25)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h)(0x6AED4199)
@@ -1186,7 +1197,7 @@ I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_spi.h)(0x6AED4199)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_spi_ex.h)(0x6AED4199)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_tim.h)(0x6AED4199)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_tim_ex.h)(0x6AED4199)
-F (..\Code\Vofa.c)(0x6B167783)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O3 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include -I ../Code -I ../USB_Device/App -I ../USB_Device/Target -I ../Middlewares/ST/STM32_USB_Device_Library/Core/Inc -I ../Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Inc-I.\RTE\_FOC_Control_1-ID:\Keil5\ARM\PACK\ARM\CMSIS\6.1.0\CMSIS\Core\Include-ID:\Keil5\ARM\PACK\Keil\STM32G4xx_DFP\1.6.0\Drivers\CMSIS\Device\ST\STM32G4xx\Include-D__UVISION_VERSION="540" -DSTM32G431xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32G431xx-o foc_control_1\vofa.o --omf_browse foc_control_1\vofa.crf --depend foc_control_1\vofa.d)
+F (..\Code\Vofa.c)(0x6B2003EF)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O3 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include -I ../Code -I ../USB_Device/App -I ../USB_Device/Target -I ../Middlewares/ST/STM32_USB_Device_Library/Core/Inc -I ../Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Inc-I.\RTE\_FOC_Control_1-ID:\Keil5\ARM\PACK\ARM\CMSIS\6.1.0\CMSIS\Core\Include-ID:\Keil5\ARM\PACK\Keil\STM32G4xx_DFP\1.6.0\Drivers\CMSIS\Device\ST\STM32G4xx\Include-D__UVISION_VERSION="540" -DSTM32G431xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32G431xx-o foc_control_1\vofa.o --omf_browse foc_control_1\vofa.crf --depend foc_control_1\vofa.d)
 I (..\Code\headfile.h)(0x6AFDA2FE)
 I (../Core/Inc/main.h)(0x6AF7FF25)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h)(0x6AED4199)
@@ -1232,7 +1243,7 @@ I (../Core/Inc/spi.h)(0x6AFD1CAF)
 I (D:\Keil5\ARM\ARMCC\include\stdio.h)(0x5E8E3CC2)
 I (D:\Keil5\ARM\ARMCC\include\string.h)(0x5E8E3CC2)
 I (D:\Keil5\ARM\ARMCC\include\math.h)(0x5E8E3CC2)
-I (..\Code\Vofa.h)(0x6B1671F1)
+I (..\Code\Vofa.h)(0x6B2003B6)
 I (../USB_Device/App/usbd_cdc_if.h)(0x6AF800C9)
 I (../Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Inc/usbd_cdc.h)(0x6AED4179)
 I (../Middlewares/ST/STM32_USB_Device_Library/Core/Inc/usbd_ioreq.h)(0x6AED4179)
@@ -1241,23 +1252,23 @@ I (../USB_Device/Target/usbd_conf.h)(0x6AF800C9)
 I (D:\Keil5\ARM\ARMCC\include\stdlib.h)(0x5E8E3CC2)
 I (../Middlewares/ST/STM32_USB_Device_Library/Core/Inc/usbd_core.h)(0x6AED4179)
 I (../Middlewares/ST/STM32_USB_Device_Library/Core/Inc/usbd_ctlreq.h)(0x6AED4179)
-I (..\Code\FOC_Algorithm.h)(0x6B05A304)
-I (..\Code\HardWare_Driver.h)(0x6B1929D2)
-I (..\Code\Motor_Configuration.h)(0x6B1EA67C)
-I (..\Code\Encoder.h)(0x6AFEC145)
-I (..\Code\state_machine.h)(0x6B1EA580)
-I (..\Code\TdTracker.h)(0x6AFF0DFE)
-I (..\Code\myadc.h)(0x6B1EA580)
+I (..\Code\FOC_Algorithm.h)(0x6B2003B6)
+I (..\Code\HardWare_Driver.h)(0x6B1EAECD)
 I (..\Code\Pid.h)(0x6B1E52C4)
-F (..\Code\Vofa.h)(0x6B1671F1)()
+I (..\Code\Encoder.h)(0x6AFEC145)
+I (..\Code\Motor_Configuration.h)(0x6B1EA67C)
+I (..\Code\state_machine.h)(0x6B1FB2AC)
+I (..\Code\TdTracker.h)(0x6AFF0DFE)
+I (..\Code\myadc.h)(0x6B1FB2AC)
+F (..\Code\Vofa.h)(0x6B2003B6)()
 F (..\Code\headfile.h)(0x6AFDA2FE)()
 F (..\Code\FOC_Algorithm.c)(0x6B1E52C4)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O3 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include -I ../Code -I ../USB_Device/App -I ../USB_Device/Target -I ../Middlewares/ST/STM32_USB_Device_Library/Core/Inc -I ../Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Inc-I.\RTE\_FOC_Control_1-ID:\Keil5\ARM\PACK\ARM\CMSIS\6.1.0\CMSIS\Core\Include-ID:\Keil5\ARM\PACK\Keil\STM32G4xx_DFP\1.6.0\Drivers\CMSIS\Device\ST\STM32G4xx\Include-D__UVISION_VERSION="540" -DSTM32G431xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32G431xx-o foc_control_1\foc_algorithm.o --omf_browse foc_control_1\foc_algorithm.crf --depend foc_control_1\foc_algorithm.d)
-I (..\Code\FOC_Algorithm.h)(0x6B05A304)
+I (..\Code\FOC_Algorithm.h)(0x6B2003B6)
 I (D:\Keil5\ARM\ARMCC\include\stdint.h)(0x5E8E3CC2)
 I (..\Code\Motor_Configuration.h)(0x6B1EA67C)
 I (D:\Keil5\ARM\ARMCC\include\math.h)(0x5E8E3CC2)
-F (..\Code\FOC_Algorithm.h)(0x6B05A304)()
-F (..\Code\HardWare_Driver.c)(0x6B1EA580)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O3 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include -I ../Code -I ../USB_Device/App -I ../USB_Device/Target -I ../Middlewares/ST/STM32_USB_Device_Library/Core/Inc -I ../Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Inc-I.\RTE\_FOC_Control_1-ID:\Keil5\ARM\PACK\ARM\CMSIS\6.1.0\CMSIS\Core\Include-ID:\Keil5\ARM\PACK\Keil\STM32G4xx_DFP\1.6.0\Drivers\CMSIS\Device\ST\STM32G4xx\Include-D__UVISION_VERSION="540" -DSTM32G431xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32G431xx-o foc_control_1\hardware_driver.o --omf_browse foc_control_1\hardware_driver.crf --depend foc_control_1\hardware_driver.d)
+F (..\Code\FOC_Algorithm.h)(0x6B2003B6)()
+F (..\Code\HardWare_Driver.c)(0x6B1EAECD)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O3 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include -I ../Code -I ../USB_Device/App -I ../USB_Device/Target -I ../Middlewares/ST/STM32_USB_Device_Library/Core/Inc -I ../Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Inc-I.\RTE\_FOC_Control_1-ID:\Keil5\ARM\PACK\ARM\CMSIS\6.1.0\CMSIS\Core\Include-ID:\Keil5\ARM\PACK\Keil\STM32G4xx_DFP\1.6.0\Drivers\CMSIS\Device\ST\STM32G4xx\Include-D__UVISION_VERSION="540" -DSTM32G431xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32G431xx-o foc_control_1\hardware_driver.o --omf_browse foc_control_1\hardware_driver.crf --depend foc_control_1\hardware_driver.d)
 I (../Core/Inc/tim.h)(0x6AFD1CB0)
 I (../Core/Inc/main.h)(0x6AF7FF25)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h)(0x6AED4199)
@@ -1298,20 +1309,23 @@ I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_spi_ex.h)(0x6AED4199)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_tim.h)(0x6AED4199)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_tim_ex.h)(0x6AED4199)
 I (../Core/Inc/spi.h)(0x6AFD1CAF)
-I (..\Code\HardWare_Driver.h)(0x6B1929D2)
-F (..\Code\HardWare_Driver.h)(0x6B1929D2)()
+I (..\Code\HardWare_Driver.h)(0x6B1EAECD)
+I (..\Code\Pid.h)(0x6B1E52C4)
+I (..\Code\FOC_Algorithm.h)(0x6B2003B6)
+I (..\Code\Encoder.h)(0x6AFEC145)
+F (..\Code\HardWare_Driver.h)(0x6B1EAECD)()
 F (..\Code\Motor_Configuration.h)(0x6B1EA67C)()
-F (..\Code\state_machine.c)(0x6B1EA580)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O3 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include -I ../Code -I ../USB_Device/App -I ../USB_Device/Target -I ../Middlewares/ST/STM32_USB_Device_Library/Core/Inc -I ../Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Inc-I.\RTE\_FOC_Control_1-ID:\Keil5\ARM\PACK\ARM\CMSIS\6.1.0\CMSIS\Core\Include-ID:\Keil5\ARM\PACK\Keil\STM32G4xx_DFP\1.6.0\Drivers\CMSIS\Device\ST\STM32G4xx\Include-D__UVISION_VERSION="540" -DSTM32G431xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32G431xx-o foc_control_1\state_machine.o --omf_browse foc_control_1\state_machine.crf --depend foc_control_1\state_machine.d)
-I (..\Code\state_machine.h)(0x6B1EA580)
-I (..\Code\Foc_Algorithm.h)(0x6B05A304)
+F (..\Code\state_machine.c)(0x6B2003B6)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O3 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include -I ../Code -I ../USB_Device/App -I ../USB_Device/Target -I ../Middlewares/ST/STM32_USB_Device_Library/Core/Inc -I ../Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Inc-I.\RTE\_FOC_Control_1-ID:\Keil5\ARM\PACK\ARM\CMSIS\6.1.0\CMSIS\Core\Include-ID:\Keil5\ARM\PACK\Keil\STM32G4xx_DFP\1.6.0\Drivers\CMSIS\Device\ST\STM32G4xx\Include-D__UVISION_VERSION="540" -DSTM32G431xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32G431xx-o foc_control_1\state_machine.o --omf_browse foc_control_1\state_machine.crf --depend foc_control_1\state_machine.d)
+I (..\Code\state_machine.h)(0x6B1FB2AC)
+I (..\Code\Foc_Algorithm.h)(0x6B2003B6)
 I (D:\Keil5\ARM\ARMCC\include\stdint.h)(0x5E8E3CC2)
 I (..\Code\Encoder.h)(0x6AFEC145)
 I (..\Code\TdTracker.h)(0x6AFF0DFE)
-I (..\Code\myadc.h)(0x6B1EA580)
+I (..\Code\myadc.h)(0x6B1FB2AC)
 I (..\Code\Pid.h)(0x6B1E52C4)
-I (..\Code\HardWare_Driver.h)(0x6B1929D2)
+I (..\Code\HardWare_Driver.h)(0x6B1EAECD)
 I (..\Code\Motor_Configuration.h)(0x6B1EA67C)
-F (..\Code\state_machine.h)(0x6B1EA580)()
+F (..\Code\state_machine.h)(0x6B1FB2AC)()
 F (..\Code\Encoder.c)(0x6AFE6D12)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O3 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include -I ../Code -I ../USB_Device/App -I ../USB_Device/Target -I ../Middlewares/ST/STM32_USB_Device_Library/Core/Inc -I ../Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Inc-I.\RTE\_FOC_Control_1-ID:\Keil5\ARM\PACK\ARM\CMSIS\6.1.0\CMSIS\Core\Include-ID:\Keil5\ARM\PACK\Keil\STM32G4xx_DFP\1.6.0\Drivers\CMSIS\Device\ST\STM32G4xx\Include-D__UVISION_VERSION="540" -DSTM32G431xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32G431xx-o foc_control_1\encoder.o --omf_browse foc_control_1\encoder.crf --depend foc_control_1\encoder.d)
 I (..\Code\Encoder.h)(0x6AFEC145)
 I (D:\Keil5\ARM\ARMCC\include\stdint.h)(0x5E8E3CC2)
@@ -1321,10 +1335,10 @@ F (..\Code\Encoder.h)(0x6AFEC145)()
 F (..\Code\TdTracker.c)(0x6AFF1199)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O3 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include -I ../Code -I ../USB_Device/App -I ../USB_Device/Target -I ../Middlewares/ST/STM32_USB_Device_Library/Core/Inc -I ../Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Inc-I.\RTE\_FOC_Control_1-ID:\Keil5\ARM\PACK\ARM\CMSIS\6.1.0\CMSIS\Core\Include-ID:\Keil5\ARM\PACK\Keil\STM32G4xx_DFP\1.6.0\Drivers\CMSIS\Device\ST\STM32G4xx\Include-D__UVISION_VERSION="540" -DSTM32G431xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32G431xx-o foc_control_1\tdtracker.o --omf_browse foc_control_1\tdtracker.crf --depend foc_control_1\tdtracker.d)
 I (..\Code\TdTracker.h)(0x6AFF0DFE)
 F (..\Code\TdTracker.h)(0x6AFF0DFE)()
-F (..\Code\myadc.c)(0x6B1E5B43)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O3 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include -I ../Code -I ../USB_Device/App -I ../USB_Device/Target -I ../Middlewares/ST/STM32_USB_Device_Library/Core/Inc -I ../Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Inc-I.\RTE\_FOC_Control_1-ID:\Keil5\ARM\PACK\ARM\CMSIS\6.1.0\CMSIS\Core\Include-ID:\Keil5\ARM\PACK\Keil\STM32G4xx_DFP\1.6.0\Drivers\CMSIS\Device\ST\STM32G4xx\Include-D__UVISION_VERSION="540" -DSTM32G431xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32G431xx-o foc_control_1\myadc.o --omf_browse foc_control_1\myadc.crf --depend foc_control_1\myadc.d)
-I (..\Code\myadc.h)(0x6B1EA580)
+F (..\Code\myadc.c)(0x6B1FB2AC)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O3 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include -I ../Code -I ../USB_Device/App -I ../USB_Device/Target -I ../Middlewares/ST/STM32_USB_Device_Library/Core/Inc -I ../Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Inc-I.\RTE\_FOC_Control_1-ID:\Keil5\ARM\PACK\ARM\CMSIS\6.1.0\CMSIS\Core\Include-ID:\Keil5\ARM\PACK\Keil\STM32G4xx_DFP\1.6.0\Drivers\CMSIS\Device\ST\STM32G4xx\Include-D__UVISION_VERSION="540" -DSTM32G431xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32G431xx-o foc_control_1\myadc.o --omf_browse foc_control_1\myadc.crf --depend foc_control_1\myadc.d)
+I (..\Code\myadc.h)(0x6B1FB2AC)
 I (D:\Keil5\ARM\ARMCC\include\stdint.h)(0x5E8E3CC2)
-I (..\Code\FOC_Algorithm.h)(0x6B05A304)
+I (..\Code\FOC_Algorithm.h)(0x6B2003B6)
 I (../Core/Inc/adc.h)(0x6B01C1E2)
 I (../Core/Inc/main.h)(0x6AF7FF25)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h)(0x6AED4199)
@@ -1363,10 +1377,10 @@ I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_spi.h)(0x6AED4199)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_spi_ex.h)(0x6AED4199)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_tim.h)(0x6AED4199)
 I (../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_tim_ex.h)(0x6AED4199)
-F (..\Code\myadc.h)(0x6B1EA580)()
-F (..\Code\Pid.c)(0x6B1E52C4)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O3 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include -I ../Code -I ../USB_Device/App -I ../USB_Device/Target -I ../Middlewares/ST/STM32_USB_Device_Library/Core/Inc -I ../Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Inc-I.\RTE\_FOC_Control_1-ID:\Keil5\ARM\PACK\ARM\CMSIS\6.1.0\CMSIS\Core\Include-ID:\Keil5\ARM\PACK\Keil\STM32G4xx_DFP\1.6.0\Drivers\CMSIS\Device\ST\STM32G4xx\Include-D__UVISION_VERSION="540" -DSTM32G431xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32G431xx-o foc_control_1\pid.o --omf_browse foc_control_1\pid.crf --depend foc_control_1\pid.d)
+F (..\Code\myadc.h)(0x6B1FB2AC)()
+F (..\Code\Pid.c)(0x6B2003EF)(--c99 -c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O3 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc -I ../Drivers/STM32G4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32G4xx/Include -I ../Drivers/CMSIS/Include -I ../Code -I ../USB_Device/App -I ../USB_Device/Target -I ../Middlewares/ST/STM32_USB_Device_Library/Core/Inc -I ../Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Inc-I.\RTE\_FOC_Control_1-ID:\Keil5\ARM\PACK\ARM\CMSIS\6.1.0\CMSIS\Core\Include-ID:\Keil5\ARM\PACK\Keil\STM32G4xx_DFP\1.6.0\Drivers\CMSIS\Device\ST\STM32G4xx\Include-D__UVISION_VERSION="540" -DSTM32G431xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32G431xx-o foc_control_1\pid.o --omf_browse foc_control_1\pid.crf --depend foc_control_1\pid.d)
 I (..\Code\Pid.h)(0x6B1E52C4)
-I (..\Code\FOC_Algorithm.h)(0x6B05A304)
+I (..\Code\FOC_Algorithm.h)(0x6B2003B6)
 I (D:\Keil5\ARM\ARMCC\include\stdint.h)(0x5E8E3CC2)
 I (..\Code\Encoder.h)(0x6AFEC145)
 I (..\Code\Motor_Configuration.h)(0x6B1EA67C)

@@ -36,7 +36,8 @@ typedef enum
   VBUS_RUNNING,
   VBUS_UNDERVOLTAGE,
   VBUS_OVERVOLTAGE,
-  VBUS_INVALID
+  VBUS_INVALID,
+  VBUS_READY
 }VBUS_State;
 
 typedef struct 
@@ -47,6 +48,7 @@ typedef struct
 }VBUS_Parameter_Typedef;
 
 void ADC_Init(myadc_Typedef *adc);
+void ADC_ResetOffset(myadc_Typedef *adc);
 void ADC_CalibrateOffset(myadc_Typedef *adc);
 void ADC_RUN(myadc_Typedef *myadc_getvalue);
 void ADC_Transform_Value(myadc_Typedef *myadc_getvalue,FOC_Parameter_TypeDef *FOC);

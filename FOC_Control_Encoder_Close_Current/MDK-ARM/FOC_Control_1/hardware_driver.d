@@ -41,3 +41,6 @@ foc_control_1\hardware_driver.o: ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_h
 foc_control_1\hardware_driver.o: ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_tim_ex.h
 foc_control_1\hardware_driver.o: ../Core/Inc/spi.h
 foc_control_1\hardware_driver.o: ..\Code\HardWare_Driver.h
+foc_control_1\hardware_driver.o: ..\Code\Pid.h
+foc_control_1\hardware_driver.o: ..\Code\FOC_Algorithm.h
+foc_control_1\hardware_driver.o: ..\Code\Encoder.h

@@ -4,7 +4,8 @@
 #define ADC_OFFSET_SETTLE_SAMPLES 32
 #define ADC_OFFSET_AVERAGE_SAMPLES 256
 
-static void ADC_ResetOffset(myadc_Typedef *adc)
+/* 只清除电流零偏和采样进度，不重启正在采样的 ADC。 */
+void ADC_ResetOffset(myadc_Typedef *adc)
 {
     adc->Ia_Offset = 0.0f;
     adc->Ib_Offset = 0.0f;
