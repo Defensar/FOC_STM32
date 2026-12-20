@@ -7,10 +7,9 @@
 #include "TdTracker.h"
 #include "myadc.h"
 #include "Pid.h"
+#include "HardWare_Driver.h"
 
-
-
-typedef struct 
+typedef struct Motor
 {
   Encoder_Mode_Typedef Encoder_Mode;
   FOC_Parameter_TypeDef FOC;
@@ -19,10 +18,8 @@ typedef struct
   TdTracker_Typedef TdTracker_Uq;
   myadc_Typedef myadc_control;
   Pid_Parameter_Typedef Pid_control;
-  uint8_t Speed_Loop_Active;
   VBUS_Parameter_Typedef VBUS_Control;
-  volatile uint8_t Motor_Enable;  /* 就绪时写 1 请求启动，写 0 失能 */
-  volatile uint8_t Motor_Fault_Reset;  /* 故障时写 1 请求复位，处理后自动清零 */
+  HardWare_State_Typedef HardWare_State;
 }Motor_Typedef;
 
 void Motor_StateMachine_Init(Motor_Typedef *MotorState);

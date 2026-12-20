@@ -45,6 +45,7 @@ foc_control_1\stm32g4xx_it.o: ../Code/Encoder.h
 foc_control_1\stm32g4xx_it.o: ../Code/TdTracker.h
 foc_control_1\stm32g4xx_it.o: ../Code/myadc.h
 foc_control_1\stm32g4xx_it.o: ../Code/Pid.h
+foc_control_1\stm32g4xx_it.o: ../Code/HardWare_Driver.h
 foc_control_1\stm32g4xx_it.o: ../Code/Vofa.h
 foc_control_1\stm32g4xx_it.o: D:\Keil5\ARM\ARMCC\Bin\..\include\string.h
 foc_control_1\stm32g4xx_it.o: ../USB_Device/App/usbd_cdc_if.h

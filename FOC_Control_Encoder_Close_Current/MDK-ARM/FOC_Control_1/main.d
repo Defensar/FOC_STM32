@@ -59,9 +59,9 @@ foc_control_1\main.o: ../Middlewares/ST/STM32_USB_Device_Library/Core/Inc/usbd_i
 foc_control_1\main.o: ../Middlewares/ST/STM32_USB_Device_Library/Core/Inc/usbd_ctlreq.h
 foc_control_1\main.o: ../Code/FOC_Algorithm.h
 foc_control_1\main.o: ../Code/HardWare_Driver.h
-foc_control_1\main.o: ../Code/Pid.h
-foc_control_1\main.o: ../Code/Encoder.h
 foc_control_1\main.o: ../Code/Motor_Configuration.h
+foc_control_1\main.o: ../Code/Encoder.h
 foc_control_1\main.o: ../Code/state_machine.h
 foc_control_1\main.o: ../Code/TdTracker.h
 foc_control_1\main.o: ../Code/myadc.h
+foc_control_1\main.o: ../Code/Pid.h

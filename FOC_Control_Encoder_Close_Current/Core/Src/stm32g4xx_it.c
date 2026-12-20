@@ -24,6 +24,7 @@
 /* USER CODE BEGIN Includes */
 #include "state_machine.h"
 #include "myadc.h"
+#include "Vofa.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -260,7 +261,8 @@ void HAL_ADCEx_InjectedConvCpltCallback(ADC_HandleTypeDef *hadc)
   if(hadc->Instance == ADC1)
   {
     ADC_RUN(&MotorSystem.myadc_control);
-		Motor_StateMachine_Run(&MotorSystem);
+    Motor_StateMachine_Run(&MotorSystem);
+    Vofa_Capture();
   }
 
 }

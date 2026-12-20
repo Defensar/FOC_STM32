@@ -1,8 +1,8 @@
 #include "myadc.h"
 #include "adc.h"
+#include "Motor_Configuration.h"
 
-#define ADC_OFFSET_SETTLE_SAMPLES 32
-#define ADC_OFFSET_AVERAGE_SAMPLES 256
+volatile float I_Sum = 0.0f;  /* 三相电流之和，单位 A，仅用于调试观察 */
 
 /* 只清除电流零偏和采样进度，不重启正在采样的 ADC。 */
 void ADC_ResetOffset(myadc_Typedef *adc)
@@ -12,6 +12,7 @@ void ADC_ResetOffset(myadc_Typedef *adc)
     adc->Ic_Offset = 0.0f;
     adc->OffsetSampleCount = 0;
     adc->OffsetReady = 0;
+    I_Sum = 0.0f;
 }
 
 void ADC_Init(myadc_Typedef *adc)
@@ -64,10 +65,11 @@ void ADC_RUN(myadc_Typedef *myadc_getvalue)
     myadc_getvalue->VBUS = myadc_getvalue->VBUS_Raw * (3.3f / 4096) * 21;
     if (myadc_getvalue->OffsetReady)
     {
-        const float amps_per_count = (3.3f / 4096.0f) / (0.001f * 20.0f);
+        const float amps_per_count = (3.3f / 4096.0f) / (0.005f * 20.0f);
         myadc_getvalue->Ia = (myadc_getvalue->Ia_Offset - myadc_getvalue->Ia_Raw) * amps_per_count;
         myadc_getvalue->Ib = (myadc_getvalue->Ib_Offset - myadc_getvalue->Ib_Raw) * amps_per_count;
         myadc_getvalue->Ic = (myadc_getvalue->Ic_Offset - myadc_getvalue->Ic_Raw) * amps_per_count;
+        I_Sum = myadc_getvalue->Ia + myadc_getvalue->Ib + myadc_getvalue->Ic;
     }
 }
 

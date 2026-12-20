@@ -6,33 +6,17 @@
 
 void PID_Init(Pid_Parameter_Typedef *Pid_Para)
 {
-    Pid_Para->Current_Kp_Id = 0;
-    Pid_Para->Current_Ki_Id = 0;
-    Pid_Para->Current_Kp_Iq = 0;
-    Pid_Para->Current_Ki_Iq = 0;
+    /* 相电感 42.3 μH，相电阻 0.1 Ω。积分时间在 Current_PID_RUN 中乘入。 */
+    const float wc = _2PI * CURRENT_LOOP_BW_HZ;
+    Pid_Para->Current_Kp_Id = wc * 42.3e-6f;
+    Pid_Para->Current_Ki_Id = wc * 0.1f;
+    Pid_Para->Current_Kp_Iq = Pid_Para->Current_Kp_Id;
+    Pid_Para->Current_Ki_Iq = Pid_Para->Current_Ki_Id;
     Pid_Para->Speed_Div_Count = 0;
     Pid_Para->Theta_Change_Flag = 0;
     Pid_Para->Speed_Ki = 0;
     Pid_Para->Speed_Kp = 0;
     Pid_Para->Position_Kd = 0;
-
-
-}
-
-void PID_Set_Para(Pid_Parameter_Typedef *Pid_Para)
-{
-    Pid_Para->Current_Kp_Id = 0.046f;
-    Pid_Para->Current_Ki_Id = 109.0f;
-    Pid_Para->Current_Kp_Iq = 0.046f;
-    Pid_Para->Current_Ki_Iq = 109.0f;
-    //0.62 1
-    Pid_Para->Speed_Div_Count = 0;
-    Pid_Para->Theta_Change_Flag = 0;
-    Pid_Para->Speed_Ki = 0;
-    Pid_Para->Speed_Kp = 0;
-    Pid_Para->Position_Kd = 0;
-
-
 }
 
 void Current_PI_Update(Pid_Parameter_Typedef *Pid_Para,FOC_Parameter_TypeDef *FOC)
@@ -63,6 +47,7 @@ void Current_PID_RUN(Pid_Parameter_Typedef *Pid_Para,FOC_Parameter_TypeDef *FOC)
         const float tracking_time = 0.001f;  /* 示例反算时间常数，单位 s */
         const float correction = Current_Pid_dt / tracking_time;
 
+        FOC->Voltage_Limit_Flag = 1;
         FOC->Vd = vd_request * scale;
         FOC->Vq = vq_request * scale;
 
@@ -74,6 +59,10 @@ void Current_PID_RUN(Pid_Parameter_Typedef *Pid_Para,FOC_Parameter_TypeDef *FOC)
         {
             Pid_Para->Current_Integral_Iq += correction * (FOC->Vq - vq_request);
         }
+    }
+    else
+    {
+        FOC->Voltage_Limit_Flag = 0;
     }
 
 }

@@ -8,15 +8,20 @@ Motor_Typedef MotorSystem;
 
 void Motor_StateMachine_Init(Motor_Typedef *MotorState)
 {
-  MotorState->Motor_Enable = 0;
-  MotorState->Motor_Fault_Reset = 0;
+  MotorState->HardWare_State.Motor_Enable = 0;
+  MotorState->HardWare_State.Motor_Fault_Reset = 0;
+  MotorState->HardWare_State.Zero_Mode_Current_Loop_Enable = 1;
+  MotorState->HardWare_State.Encoder_Mode_Speed_Loop_Enable = 1;
   ADC_Init(&MotorState->myadc_control);
   Motor_Udc_TPWM(&MotorState->FOC);
   SpeedControl_Param_Init(&MotorState->Vf_Speed_Control,50,0,0.001f,Timer_Ts);
   Encoder_Para_Init(&MotorState->Encoder_Control,Encoder_Line,0,Motor_pn,3263);
   TdTracker_Init(&MotorState->TdTracker_Uq,0,10,Timer_Ts);
   PID_Init(&MotorState->Pid_control);
-  MotorState->Speed_Loop_Active = 0;
+  MotorState->Encoder_Mode = Theta_Mode_Zero;
+  MotorState->FOC.Theta = 0.0f;
+  MotorState->HardWare_State.Speed_Loop_Active = 0;
+  MotorState->HardWare_State.Vf_Active = 0;
   VBUS_Init(&MotorState->VBUS_Control);
   Motor_HardWare_Init();
   //Motor_Udc_TPWM(MotorState->FOC);
@@ -28,19 +33,19 @@ static uint8_t Bus_InStartRange(float BUS_Now)
   return BUS_Now >= VBUS_START_MIN_V && BUS_Now <= VBUS_START_MAX_V;
 }
 
-/* 由 ADC 注入序列完成中断调用。保护只看实测 VBUS，原有 FOC.Udc 保持 24 V。 */
+/* 由 ADC 注入序列完成中断调用。保护只看实测 VBUS，FOC.Udc 取配置值。 */
 static uint8_t Bus_AllowControl(Motor_Typedef *MotorState)
 {
   const float BUS_Now = MotorState->myadc_control.VBUS;
-  const uint8_t reset_request = MotorState->Motor_Fault_Reset;
+  const uint8_t reset_request = MotorState->HardWare_State.Motor_Fault_Reset;
 
   /* 请求只在本次中断有效。就绪时同时收到复位和使能，保持失能。 */
   if (reset_request != 0)
   {
-    MotorState->Motor_Fault_Reset = 0;
+    MotorState->HardWare_State.Motor_Fault_Reset = 0;
     if (MotorState->VBUS_Control.BusState == VBUS_READY)
     {
-      MotorState->Motor_Enable = 0;
+      MotorState->HardWare_State.Motor_Enable = 0;
     }
   }
 
@@ -54,11 +59,10 @@ static uint8_t Bus_AllowControl(Motor_Typedef *MotorState)
     Motor_Disable_PWM();
   }
   /* 清零前保留使能请求，避免同一拍同时复位和使能。 */
-  const uint8_t enable_request = MotorState->Motor_Enable;
-  MotorState->Motor_Enable = 0;
+  const uint8_t enable_request = MotorState->HardWare_State.Motor_Enable;
+  MotorState->HardWare_State.Motor_Enable = 0;
   /* 等待、校准和故障时均丢弃提前写入的给定，禁止 PI 在无母线时累积。 */
-  Motor_ClearControl(&MotorState->Pid_control, &MotorState->Vf_Speed_Control);
-  MotorState->FOC.Vd = MotorState->FOC.Vq = 0.0f;
+  Motor_ResetControl(MotorState);
 
   /* 仅允许手动清除已锁定的故障。复位后重新等待母线稳定并校准零偏。 */
   if (MotorState->VBUS_Control.BusState == VBUS_UNDERVOLTAGE ||
@@ -129,17 +133,21 @@ static void Motor_UpdateCurrentFeedback(Motor_Typedef *MotorState)
 
 void Motor_StateMachine_Run(Motor_Typedef *MotorState)
 {
+  /* 模式 0 和模式 2 都可以只运行电流环，需单独记录角度来源。 */
+  static uint8_t previous_zero_align_active = 0;
+  static uint8_t previous_encoder_active = 0;
   uint32_t Pulse_Data;
+  /* 本拍若提前返回，不能沿用上次的限幅标志。 */
+  MotorState->FOC.Voltage_Limit_Flag = 0;
   if (!Bus_AllowControl(MotorState)) return;
 
   /* 手动失能：关闭三相输出并清除控制量，保留已完成的零偏校准。 */
   if (MotorState->VBUS_Control.BusState == VBUS_RUNNING &&
-      MotorState->Motor_Enable != 1)
+      MotorState->HardWare_State.Motor_Enable != 1)
   {
     Motor_Disable_PWM();
-    MotorState->Motor_Enable = 0;
-    Motor_ClearControl(&MotorState->Pid_control,&MotorState->Vf_Speed_Control);
-    MotorState->FOC.Vd = MotorState->FOC.Vq = 0.0f;
+    MotorState->HardWare_State.Motor_Enable = 0;
+    Motor_ResetControl(MotorState);
     MotorState->VBUS_Control.BusState = VBUS_READY;
     return;
   }
@@ -147,13 +155,18 @@ void Motor_StateMachine_Run(Motor_Typedef *MotorState)
   Pulse_Data = MT6701_ReadData();
   Encoder_Para_Run(&MotorState->Encoder_Control,Pulse_Data);
   const Encoder_Mode_Typedef encoder_mode = MotorState->Encoder_Mode;
-  const uint8_t speed_loop_active = (encoder_mode == Theta_Mode_Encoder);
+  const uint8_t encoder_active = (encoder_mode == Theta_Mode_Encoder);
+  const uint8_t speed_loop_active = (encoder_active &&
+                                    MotorState->HardWare_State.Encoder_Mode_Speed_Loop_Enable != 0);
+  const uint8_t vf_active = (encoder_mode == Theta_Mode_Vf);
+  const uint8_t zero_align_active = (encoder_mode == Theta_Mode_Zero &&
+                                    MotorState->HardWare_State.Zero_Mode_Current_Loop_Enable == 0);
 
   /* 就绪时继续采样，不推进 VF 角度、速度环或电流 PI。 */
   if (MotorState->VBUS_Control.BusState == VBUS_READY)
   {
     const float BUS_Now = MotorState->myadc_control.VBUS;
-    if (encoder_mode == Theta_Mode_Encoder)
+    if (encoder_active)
     {
       MotorState->FOC.Theta = MotorState->Encoder_Control.Theta_e;
     }
@@ -165,7 +178,7 @@ void Motor_StateMachine_Run(Motor_Typedef *MotorState)
 
     /* 先检查原始给定，再清零，避免把非零给定误判为允许启动。 */
     const uint8_t can_enable =
-        MotorState->Motor_Enable == 1 &&
+        MotorState->HardWare_State.Motor_Enable == 1 &&
         MotorState->myadc_control.OffsetReady == 1 &&
         Bus_InStartRange(BUS_Now) &&
         (encoder_mode == Theta_Mode_Zero || encoder_mode == Theta_Mode_Vf ||
@@ -173,74 +186,80 @@ void Motor_StateMachine_Run(Motor_Typedef *MotorState)
         MotorState->Pid_control.Current_Target_Id == 0.0f &&
         MotorState->Pid_control.Current_Target_Iq == 0.0f &&
         MotorState->Pid_control.Speed_Target == 0.0f &&
+        MotorState->TdTracker_Uq.Input == 0.0f &&
         MotorState->Vf_Speed_Control.Target_Speed == 0.0f;
 
-    Motor_ClearControl(&MotorState->Pid_control, &MotorState->Vf_Speed_Control);
-    MotorState->FOC.Vd = MotorState->FOC.Vq = 0.0f;
+    Motor_ResetControl(MotorState);
 
     if (can_enable)
     {
+      MotorState->HardWare_State.Vf_Active = vf_active;
+      MotorState->HardWare_State.Speed_Loop_Active = speed_loop_active;
+      previous_encoder_active = encoder_active;
+      previous_zero_align_active = zero_align_active;
       Motor_Enable_PWM();
       MotorState->VBUS_Control.BusState = VBUS_RUNNING;
     }
     else
     {
-      MotorState->Motor_Enable = 0;
+      MotorState->HardWare_State.Motor_Enable = 0;
     }
-    /* 使能当拍保留三相中点占空比，下一拍再执行闭环。 */
+    /* 使能当拍保留三相中点占空比，下一拍再执行控制。 */
     return;
   }
 
-  /* 进出编码器模式时清除上一轮速度环状态。 */
-  if (speed_loop_active != MotorState->Speed_Loop_Active)
+  /* 角度来源或控制环切换时清除旧给定和积分，避免手动 Iq 与速度环输出互相沿用。 */
+  if (vf_active != MotorState->HardWare_State.Vf_Active ||
+      encoder_active != previous_encoder_active ||
+      speed_loop_active != MotorState->HardWare_State.Speed_Loop_Active ||
+      zero_align_active != previous_zero_align_active)
   {
-    Pid_Parameter_Typedef *pid = &MotorState->Pid_control;
-    /* 电流环设计带宽 350 Hz，按相电阻 0.1 Ω、相电感 42.3 μH 计算。 */
-    pid->Current_Kp_Id = 0.09302f;
-    pid->Current_Ki_Id = 219.91f;
-    pid->Current_Kp_Iq = 0.09302f;
-    pid->Current_Ki_Iq = 219.91f;
-    pid->Current_Target_Iq = 0.0f;
-    pid->Current_Integral_Id = 0.0f;
-    pid->Current_Integral_Iq = 0.0f;
-    pid->Speed_Actual = 0.0f;
-    pid->Speed_Integral = 0.0f;
-    pid->Speed_Error = 0.0f;
-    pid->Theta_Change_Flag = 0;
-    pid->Speed_Div_Count = 0;
-    MotorState->Speed_Loop_Active = speed_loop_active;
+    Motor_ResetControl(MotorState);
+    MotorState->HardWare_State.Vf_Active = vf_active;
+    MotorState->HardWare_State.Speed_Loop_Active = speed_loop_active;
+    previous_encoder_active = encoder_active;
+    previous_zero_align_active = zero_align_active;
   }
 
   //角度模式选择
   switch (encoder_mode)
   {
   case Theta_Mode_Zero:
-    MotorState->FOC.Theta = 0;
+    MotorState->FOC.Theta = 0.0f;
+    if (zero_align_active)
+    {
+      /* 编码器调零：运行后手动写入 FOC.Vd，固定电角度 0，禁止 q 轴输出。 */
+      MotorState->FOC.Vq = 0.0f;
+    }
     break;
   case Theta_Mode_Vf:
+    /* 开环强拖：电角速度和 Vq 独立给定，零速时仍跟踪电压。 */
     Vf_SpeedControl_Update(&MotorState->Vf_Speed_Control,&MotorState->FOC.Theta);
+    MotorState->FOC.Vq = TdTracker_UpDate(&MotorState->TdTracker_Uq, MotorState->TdTracker_Uq.Input);
     break;
   case Theta_Mode_Encoder:
     MotorState->FOC.Theta = MotorState->Encoder_Control.Theta_e;
-    MotorState->Pid_control.Speed_Div_Count++;
-    if(MotorState->Pid_control.Speed_Div_Count >= 20)
+    /* 单闭环保留手动 Current_Target_Iq，双闭环每 20 拍由速度 PI 更新。 */
+    if (speed_loop_active)
     {
-      MotorState->Pid_control.Speed_Div_Count = 0;
-      //Position_PID_RUN(&MotorState->Pid_control,&MotorState->Encoder_Control);
-      //Speed_PID_RUN(&MotorState->Pid_control,&MotorState->Encoder_Control);
+      MotorState->Pid_control.Speed_Div_Count++;
+      if (MotorState->Pid_control.Speed_Div_Count >= 20)
+      {
+        MotorState->Pid_control.Speed_Div_Count = 0;
+        //Position_PID_RUN(&MotorState->Pid_control,&MotorState->Encoder_Control);
+        Speed_PID_RUN(&MotorState->Pid_control,&MotorState->Encoder_Control);
+      }
     }
     break;
   default:
     break;
   }
   Motor_UpdateCurrentFeedback(MotorState);
-  Current_PID_RUN(&MotorState->Pid_control,&MotorState->FOC);
-
-  //Vf_SpeedControl_Update(&MotorState->Vf_Speed_Control,&MotorState->FOC.Theta);
-//  MotorState->FOC.Vd = 0.0f;
-//  MotorState->FOC.Vq = 0.0f;
-  //MotorState->FOC.Theta = MotorState->Encoder_Control.Theta_e;
-  //MotorState->FOC.Vq = TdTracker_UpDate(&MotorState->TdTracker_Uq,MotorState->TdTracker_Uq.Input);
-	Motor_Voltage_Update(&MotorState->FOC);
+  /* VF 和调零模式仅观测电流，保留各自的开环电压。 */
+  if (!vf_active && !zero_align_active)
+  {
+    Current_PID_RUN(&MotorState->Pid_control,&MotorState->FOC);
+  }
+  Motor_Voltage_Update(&MotorState->FOC);
   Motor_SetPWM(MotorState->FOC.Tcmp_U,MotorState->FOC.Tcmp_V,MotorState->FOC.Tcmp_W);
 }

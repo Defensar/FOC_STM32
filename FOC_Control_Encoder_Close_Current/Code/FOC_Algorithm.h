@@ -42,6 +42,8 @@ typedef struct
     float Iv;
     float Iw;
 
+    uint8_t Voltage_Limit_Flag;  /* 本拍电流 PI 电压矢量是否限幅 */
+
 }FOC_Parameter_TypeDef;
 
 typedef struct
