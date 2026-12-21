@@ -69,6 +69,11 @@ void ADC_RUN(myadc_Typedef *myadc_getvalue)
         myadc_getvalue->Ia = (myadc_getvalue->Ia_Offset - myadc_getvalue->Ia_Raw) * amps_per_count;
         myadc_getvalue->Ib = (myadc_getvalue->Ib_Offset - myadc_getvalue->Ib_Raw) * amps_per_count;
         myadc_getvalue->Ic = (myadc_getvalue->Ic_Offset - myadc_getvalue->Ic_Raw) * amps_per_count;
+
+        /* 零偏扣除后校正各相增益，FOC 和 I_Sum 使用同一组校准电流。 */
+        myadc_getvalue->Ia *= ADC_CURRENT_GAIN_A;
+        myadc_getvalue->Ib *= ADC_CURRENT_GAIN_B;
+        myadc_getvalue->Ic *= ADC_CURRENT_GAIN_C;
         I_Sum = myadc_getvalue->Ia + myadc_getvalue->Ib + myadc_getvalue->Ic;
     }
 }

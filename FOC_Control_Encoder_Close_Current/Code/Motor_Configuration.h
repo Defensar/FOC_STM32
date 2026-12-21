@@ -15,6 +15,11 @@
 #define ADC_OFFSET_SETTLE_SAMPLES   32   // 等待采样稳定的次数
 #define ADC_OFFSET_AVERAGE_SAMPLES  256  // 零偏取平均的采样次数
 
+/* R005 驱动板三相电流相对增益，C 相为参考。重新拟合前将三项都设为 1.0f。 */
+#define ADC_CURRENT_GAIN_A  0.97857156f
+#define ADC_CURRENT_GAIN_B  1.00509184f
+#define ADC_CURRENT_GAIN_C  1.00000000f
+
 /* 12 V 直流母线的台架初值，需按驱动板和电源允许范围复核。 */
 #define VBUS_UV_TRIP_V        10.0f //欠压保护
 #define VBUS_OV_TRIP_V        14.0f //过压保护

@@ -142,8 +142,7 @@ void Speed_PID_RUN(Pid_Parameter_Typedef *Pid_Para,Encoder_Typedef *Encoder_Cont
     }
 
     Pid_Para->Current_Target_Iq = Iq_Request;
-
-
+    //Kp = 0.02869 Ki = 0.45067/0.4/0.35/0.3
 }
 //Iq_Max和Speed_Max放到外面
 void Position_PID_RUN(Pid_Parameter_Typedef *Pid_Para,Encoder_Typedef *Encoder_Control)
