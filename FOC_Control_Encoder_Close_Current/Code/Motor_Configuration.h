@@ -32,6 +32,12 @@
 #define Motor_pn 10 //电机极对数
 
 #define CURRENT_LOOP_BW_HZ 175.0f  /* d、q 轴 PI 设计带宽 */
+#define ID_TD_OMEGA_N      24.0f   /* 编码器电流单闭环，Id 给定约 0.2 s 达到阶跃的 95% */
+#define IQ_TD_OMEGA_N      24.0f   /* 编码器电流单闭环，Iq 给定约 0.2 s 达到阶跃的 95% */
+#define SPEED_TD_OMEGA_N   10.0f   /* 编码器双闭环，速度给定约 0.48 s 达到阶跃的 95% */
+#define VQ_TD_OMEGA_N      10.0f
+
 #define Current_Pid_dt Timer_Ts
-#define Speed_Pid_dt 0.001f//速度环和位置环运行时间
+#define SPEED_LOOP_DIVIDER 20U
+#define Speed_Pid_dt (SPEED_LOOP_DIVIDER / (float)Timer_frequency)  /* 测速、速度 TD 和速度 PI 共用周期 */
 #endif

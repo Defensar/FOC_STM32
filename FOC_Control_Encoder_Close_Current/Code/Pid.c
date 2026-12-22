@@ -25,13 +25,13 @@ void Current_PI_Update(Pid_Parameter_Typedef *Pid_Para,FOC_Parameter_TypeDef *FO
     Pid_Para->Current_Actual_Iq = FOC->Iq;
 }
 
-void Current_PID_RUN(Pid_Parameter_Typedef *Pid_Para,FOC_Parameter_TypeDef *FOC)
+void Current_PID_RUN(Pid_Parameter_Typedef *Pid_Para, FOC_Parameter_TypeDef *FOC, float id_ref, float iq_ref)
 {
-    Pid_Para->Current_Error_Id = Pid_Para->Current_Target_Id - Pid_Para->Current_Actual_Id;//比例 A
+    Pid_Para->Current_Error_Id = id_ref - Pid_Para->Current_Actual_Id;//比例 A
     Pid_Para->Current_Integral_Id += Pid_Para->Current_Ki_Id * Pid_Para->Current_Error_Id * Current_Pid_dt;//积分 V
     FOC->Vd = Pid_Para->Current_Kp_Id * Pid_Para->Current_Error_Id + Pid_Para->Current_Integral_Id;
 
-    Pid_Para->Current_Error_Iq = Pid_Para->Current_Target_Iq - Pid_Para->Current_Actual_Iq;//比例 A
+    Pid_Para->Current_Error_Iq = iq_ref - Pid_Para->Current_Actual_Iq;//比例 A
     Pid_Para->Current_Integral_Iq += Pid_Para->Current_Ki_Iq * Pid_Para->Current_Error_Iq * Current_Pid_dt;//积分 V
     FOC->Vq = Pid_Para->Current_Kp_Iq * Pid_Para->Current_Error_Iq + Pid_Para->Current_Integral_Iq;
 
@@ -67,7 +67,8 @@ void Current_PID_RUN(Pid_Parameter_Typedef *Pid_Para,FOC_Parameter_TypeDef *FOC)
 
 }
 
-void Speed_PID_RUN(Pid_Parameter_Typedef *Pid_Para,Encoder_Typedef *Encoder_Control)
+/* 首拍仅记录角度，取得有效速度后返回 1。 */
+uint8_t Speed_Feedback_Update(Pid_Parameter_Typedef *Pid_Para, const Encoder_Typedef *Encoder_Control)
 {
     /*编码器计算角度变化*/
     if(Pid_Para->Theta_Change_Flag == 0)
@@ -76,7 +77,7 @@ void Speed_PID_RUN(Pid_Parameter_Typedef *Pid_Para,Encoder_Typedef *Encoder_Cont
         Pid_Para->Speed_Delta_Index = 0;
         Pid_Para->Speed_Delta_Count = 0;
         Pid_Para->Theta_Change_Flag = 1;
-        return;
+        return 0;
     }
     float Theta_Change = Encoder_Control->Theta - Pid_Para->Speed_Prev_Theta;
     Pid_Para->Speed_Prev_Theta = Encoder_Control->Theta;
@@ -102,10 +103,12 @@ void Speed_PID_RUN(Pid_Parameter_Typedef *Pid_Para,Encoder_Typedef *Encoder_Cont
         theta_sum += Pid_Para->Speed_Delta_History[i];
     }
     Pid_Para->Speed_Actual = theta_sum / (Pid_Para->Speed_Delta_Count * Speed_Pid_dt);
+    return 1;
+}
 
-    /*PI控制*/
-    Pid_Para->Speed_Error = Pid_Para->Speed_Target - Pid_Para->Speed_Actual;
-    //Pid_Para->Speed_Integral += Pid_Para->Speed_Ki * Pid_Para->Speed_Error * dt;
+void Speed_PID_RUN(Pid_Parameter_Typedef *Pid_Para, float speed_ref)
+{
+    Pid_Para->Speed_Error = speed_ref - Pid_Para->Speed_Actual;
 
     const float Iq_Max = 3.0f;
     const float Integral_Max = Iq_Max;//单独限制积分

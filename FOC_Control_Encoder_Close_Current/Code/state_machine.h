@@ -16,10 +16,13 @@ typedef struct Motor
   Vf_Speed_Control_TypeDef Vf_Speed_Control;
   Encoder_Typedef Encoder_Control;
   TdTracker_Typedef TdTracker_Uq;
+  TdTracker_Typedef TdTracker_Iq;
   myadc_Typedef myadc_control;
   Pid_Parameter_Typedef Pid_control;
   VBUS_Parameter_Typedef VBUS_Control;
   HardWare_State_Typedef HardWare_State;
+  TdTracker_Typedef TdTracker_Id;
+  TdTracker_Typedef TdTracker_Speed;
 }Motor_Typedef;
 
 void Motor_StateMachine_Init(Motor_Typedef *MotorState);

@@ -13,6 +13,9 @@ typedef struct
     volatile uint8_t Motor_Fault_Reset;  /* 故障时写 1 请求复位，处理后自动清零 */
     volatile uint8_t Zero_Mode_Current_Loop_Enable;  /* 仅模式 0：1 电流闭环，测试电流环带宽，0 手动 Vd 调零 */
     volatile uint8_t Encoder_Mode_Speed_Loop_Enable;  /* 仅模式 2：0 电流单闭环，1 速度电流双闭环 */
+    volatile uint8_t Iq_TD_Enable;  /* 仅模式 2 电流单闭环，1 平滑手动 Iq，0 直接给定 */
+    volatile uint8_t Id_TD_Enable;  /* 仅模式 2 电流单闭环，1 平滑手动 Id，0 直接给定 */
+    volatile uint8_t Speed_TD_Enable;  /* 仅模式 2 双闭环，1 平滑速度给定，0 直接给定 */
 } HardWare_State_Typedef;
 
 void Motor_HardWare_Init(void);

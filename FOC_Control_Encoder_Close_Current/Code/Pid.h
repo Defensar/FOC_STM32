@@ -24,7 +24,7 @@ typedef struct
     float Current_Integral_Id;
     float Current_Integral_Iq;
 
-    float Speed_Target;
+    float Speed_Target;  /* 原始机械角速度给定，rad/s */
     float Speed_Actual;
     float Speed_Kp;
     float Speed_Ki;
@@ -49,8 +49,9 @@ typedef struct
 
 void PID_Init(Pid_Parameter_Typedef *Pid_Para);
 void Current_PI_Update(Pid_Parameter_Typedef *Pid_Para,FOC_Parameter_TypeDef *FOC);
-void Current_PID_RUN(Pid_Parameter_Typedef *Pid_Para,FOC_Parameter_TypeDef *FOC);
-void Speed_PID_RUN(Pid_Parameter_Typedef *Pid_Para,Encoder_Typedef *Encoder_Control);
+void Current_PID_RUN(Pid_Parameter_Typedef *Pid_Para, FOC_Parameter_TypeDef *FOC, float id_ref, float iq_ref);
+uint8_t Speed_Feedback_Update(Pid_Parameter_Typedef *Pid_Para, const Encoder_Typedef *Encoder_Control);
+void Speed_PID_RUN(Pid_Parameter_Typedef *Pid_Para, float speed_ref);
 void Position_PID_RUN(Pid_Parameter_Typedef *Pid_Para,Encoder_Typedef *Encoder_Control);
 
 #endif

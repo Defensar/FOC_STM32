@@ -66,10 +66,10 @@ void Motor_ResetControl(Motor_Typedef *MotorState)
   Vf_Para->Theta = 0.0f;
 
   /* TD 跟踪器 */
-  MotorState->TdTracker_Uq.Input = 0.0f;
-  MotorState->TdTracker_Uq.y = 0.0f;
-  MotorState->TdTracker_Uq.y_dot = 0.0f;
-  MotorState->TdTracker_Uq.y_ddot = 0.0f;
+  TdTracker_Reset(&MotorState->TdTracker_Uq, 0.0f);
+  TdTracker_Reset(&MotorState->TdTracker_Id, 0.0f);
+  TdTracker_Reset(&MotorState->TdTracker_Iq, 0.0f);
+  TdTracker_Reset(&MotorState->TdTracker_Speed, 0.0f);
 
   /* 输出电压 */
   MotorState->FOC.Vd = 0.0f;
